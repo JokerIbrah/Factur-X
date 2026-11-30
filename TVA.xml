@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TauxTVA>
+  <Taux code="S"  valeur="20.00" libelle="Taux normal (20 %)"/>
+  <Taux code="S"  valeur="10.00" libelle="Taux intermédiaire (10 %)"/>
+  <Taux code="S"  valeur="5.50"  libelle="Taux réduit (5,5 %)"/>
+  <Taux code="S"  valeur="2.10"  libelle="Taux particulier (2,1 %)"/>
+  <Taux code="E"  valeur="0.00"  libelle="Exonéré de TVA"/>
+<!--Ajouter des taux supplémentaires si nécessaire-->
+</TauxTVA>
