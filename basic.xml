@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rsm:CrossIndustryInvoice
+  xmlns:rsm="urn:un:unece:uncefact:data:standard:CrossIndustryInvoice:100"
+  xmlns:ram="urn:un:unece:uncefact:data:standard:ReusableAggregateBusinessInformationEntity:100"
+  xmlns:udt="urn:un:unece:uncefact:data:standard:UnqualifiedDataType:100">
+
+  <rsm:ExchangedDocumentContext>
+    <ram:GuidelineSpecifiedDocumentContextParameter>
+      <ram:ID>{{PROFIL}}</ram:ID>
+    </ram:GuidelineSpecifiedDocumentContextParameter>
+  </rsm:ExchangedDocumentContext>
+
+  <rsm:ExchangedDocument>
+    <ram:ID>{{NUMERO_FACTURE}}</ram:ID>
+    <ram:TypeCode>{{TYPE_DOCUMENT}}</ram:TypeCode>
+    <ram:IssueDateTime>
+      <udt:DateTimeString format="102">{{DATE_FACTURE}}</udt:DateTimeString>
+    </ram:IssueDateTime>
+  </rsm:ExchangedDocument>
+
+  <rsm:SupplyChainTradeTransaction>
+
+    <!-- LIGNE PRODUIT : bloc à répéter pour chaque produit -->
+    <ram:IncludedSupplyChainTradeLineItem>
+      <ram:AssociatedDocumentLineDocument>
+        <ram:LineID>{{LIGNE_NUMERO}}</ram:LineID>
+      </ram:AssociatedDocumentLineDocument>
+      <ram:SpecifiedTradeProduct>
+        <ram:Name>{{PRODUIT_NOM}}</ram:Name>
+      </ram:SpecifiedTradeProduct>
+      <ram:SpecifiedLineTradeAgreement>
+        <ram:NetPriceProductTradePrice>
+          <ram:ChargeAmount>{{PRODUIT_PRIX_UNITAIRE_HT}}</ram:ChargeAmount>
+        </ram:NetPriceProductTradePrice>
+      </ram:SpecifiedLineTradeAgreement>
+      <ram:SpecifiedLineTradeDelivery>
+        <ram:BilledQuantity unitCode="{{PRODUIT_UNITE}}">{{PRODUIT_QUANTITE}}</ram:BilledQuantity>
+      </ram:SpecifiedLineTradeDelivery>
+      <ram:SpecifiedLineTradeSettlement>
+        <ram:ApplicableTradeTax>
+          <ram:TypeCode>VAT</ram:TypeCode>
+          <ram:CategoryCode>{{PRODUIT_TVA_CODE}}</ram:CategoryCode>
+          <ram:RateApplicablePercent>{{PRODUIT_TVA_TAUX}}</ram:RateApplicablePercent>
+        </ram:ApplicableTradeTax>
+        <ram:SpecifiedTradeSettlementLineMonetarySummation>
+          <ram:LineTotalAmount>{{LIGNE_TOTAL_HT}}</ram:LineTotalAmount>
+        </ram:SpecifiedTradeSettlementLineMonetarySummation>
+      </ram:SpecifiedLineTradeSettlement>
+    </ram:IncludedSupplyChainTradeLineItem>
+    <!-- FIN LIGNE PRODUIT -->
+
+    <ram:ApplicableHeaderTradeAgreement>
+      <ram:SellerTradeParty>
+        <ram:Name>{{VENDEUR_NOM}}</ram:Name>
+        <ram:SpecifiedLegalOrganization>
+          <ram:ID schemeID="0002">{{VENDEUR_SIREN}}</ram:ID>
+        </ram:SpecifiedLegalOrganization>
+        <ram:PostalTradeAddress>
+          <ram:PostcodeCode>{{VENDEUR_CODE_POSTAL}}</ram:PostcodeCode>
+          <ram:LineOne>{{VENDEUR_ADRESSE}}</ram:LineOne>
+          <ram:CityName>{{VENDEUR_VILLE}}</ram:CityName>
+          <ram:CountryID>{{VENDEUR_PAYS}}</ram:CountryID>
+        </ram:PostalTradeAddress>
+        <ram:SpecifiedTaxRegistration>
+          <ram:ID schemeID="VA">{{VENDEUR_TVA}}</ram:ID>
+        </ram:SpecifiedTaxRegistration>
+      </ram:SellerTradeParty>
+      <ram:BuyerTradeParty>
+        <ram:Name>{{ACHETEUR_NOM}}</ram:Name>
+        <ram:SpecifiedLegalOrganization>
+          <ram:ID schemeID="0002">{{ACHETEUR_SIREN}}</ram:ID>
+        </ram:SpecifiedLegalOrganization>
+        <ram:PostalTradeAddress>
+          <ram:PostcodeCode>{{ACHETEUR_CODE_POSTAL}}</ram:PostcodeCode>
+          <ram:LineOne>{{ACHETEUR_ADRESSE}}</ram:LineOne>
+          <ram:CityName>{{ACHETEUR_VILLE}}</ram:CityName>
+          <ram:CountryID>{{ACHETEUR_PAYS}}</ram:CountryID>
+        </ram:PostalTradeAddress>
+      </ram:BuyerTradeParty>
+    </ram:ApplicableHeaderTradeAgreement>
+
+    <ram:ApplicableHeaderTradeDelivery/>
+
+    <ram:ApplicableHeaderTradeSettlement>
+      <ram:InvoiceCurrencyCode>{{DEVISE}}</ram:InvoiceCurrencyCode>
+      <ram:SpecifiedTradeSettlementPaymentMeans>
+        <ram:TypeCode>{{PAIEMENT_MOYEN}}</ram:TypeCode>
+        <ram:PayeePartyCreditorFinancialAccount>
+          <ram:IBANID>{{VENDEUR_IBAN}}</ram:IBANID>
+        </ram:PayeePartyCreditorFinancialAccount>
+      </ram:SpecifiedTradeSettlementPaymentMeans>
+
+      <!-- RÉCAP TVA : bloc à répéter pour chaque taux utilisé -->
+      <ram:ApplicableTradeTax>
+        <ram:CalculatedAmount>{{TVA_MONTANT}}</ram:CalculatedAmount>
+        <ram:TypeCode>VAT</ram:TypeCode>
+        <ram:BasisAmount>{{TVA_BASE_HT}}</ram:BasisAmount>
+        <ram:CategoryCode>{{TVA_CODE}}</ram:CategoryCode>
+        <ram:RateApplicablePercent>{{TVA_TAUX}}</ram:RateApplicablePercent>
+      </ram:ApplicableTradeTax>
+      <!-- FIN RÉCAP TVA -->
+
+      <ram:SpecifiedTradePaymentTerms>
+        <ram:DueDateDateTime>
+          <udt:DateTimeString format="102">{{DATE_ECHEANCE}}</udt:DateTimeString>
+        </ram:DueDateDateTime>
+      </ram:SpecifiedTradePaymentTerms>
+      <ram:SpecifiedTradeSettlementHeaderMonetarySummation>
+        <ram:LineTotalAmount>{{TOTAL_LIGNES_HT}}</ram:LineTotalAmount>
+        <ram:TaxBasisTotalAmount>{{TOTAL_HT}}</ram:TaxBasisTotalAmount>
+        <ram:TaxTotalAmount currencyID="{{DEVISE}}">{{TOTAL_TVA}}</ram:TaxTotalAmount>
+        <ram:GrandTotalAmount>{{TOTAL_TTC}}</ram:GrandTotalAmount>
+        <ram:DuePayableAmount>{{RESTE_A_PAYER}}</ram:DuePayableAmount>
+      </ram:SpecifiedTradeSettlementHeaderMonetarySummation>
+    </ram:ApplicableHeaderTradeSettlement>
+
+  </rsm:SupplyChainTradeTransaction>
+</rsm:CrossIndustryInvoice>
